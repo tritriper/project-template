@@ -42,7 +42,7 @@ Git workflow, CI/CD and a two-zone documentation site. It sets no language or fr
 | Settings → General       | squash merging → default message *Pull request title*, so one-commit PRs follow the convention                           |
 | Rules: ruleset `main`    | target **pattern `main`** (not "Default branch"); block deletion and force-push; PR with merge commit only               |
 | Rules: `main` checks     | require `Lint, typecheck, test, build`, `Docs build`, `conventional-commit`                                              |
-| Rules: ruleset `dev`     | block deletion and force-push; require a PR and the same three checks; bypass list: the maintainer                       |
+| Rules: ruleset `dev`     | block deletion only: the maintainer may push and force-push                                                              |
 | Settings → Pages         | Source: **GitHub Actions** (not "Deploy from a branch")                                                                  |
 | Settings → Environments  | `github-pages` → Deployment branches and tags → *Selected* → add rules `main` and `dev`; else the deploy job is rejected |
 | On a phone               | open github.com in the browser with "Desktop site" on: the app has no repository settings                                |
