@@ -1,5 +1,6 @@
 # Checks every pull request. The Makefile targets are the contract: replace their placeholders,
 # and add the language setup step below (setup-node, setup-python, …).
+# The template repository has nothing to check, so it skips the first job; a skipped job counts as passed.
 name: CI
 
 on:
@@ -16,6 +17,7 @@ concurrency:
 jobs:
   check:
     name: Lint, typecheck, test, build
+    if: github.repository != 'tritriper/project-template'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -23,6 +25,7 @@ jobs:
       # - uses: actions/setup-node@v7
       #   with: { node-version-file: .nvmrc, cache: npm }
       # - run: npm ci
+      - run: make template-check
       - run: make lint
       - run: make typecheck
       - run: make test

@@ -32,11 +32,14 @@ Git workflow, CI/CD and a two-zone documentation site. It sets no language or fr
 |--------------------------|--------------------------------------------------------------------------------------------------------------------------|
 | Files                    | replace `Project Name`, `OWNER`, `REPO` (README, `docs/site/astro.config.mjs`)                                           |
 | `LICENSE`                | check the copyright holder and year                                                                                      |
+| `CHANGELOG.md`           | remove the `[1.0.0]` section, the *Unreleased* lines and the links: they belong to the template                          |
 | `.ia/context/project.md` | fill it in (purpose, users, languages, stack)                                                                            |
-| `Makefile`               | replace the four placeholders; add the language setup step in `ci.yml`                                                   |
+| `Makefile`               | replace the four placeholders (they fail until then); add the language setup step in `ci.yml`                            |
+| Check                    | `make template-check` lists the template texts left; CI fails until none remains, then delete it                         |
 | `AGENTS.md`              | add project-specific rules at the bottom; add language ecosystems to `dependabot.yml`                                    |
 | Branches                 | `git switch -c dev && git push -u origin dev`; Settings → General → default branch `dev`                                 |
 | Settings → General       | allow squash merge **and** merge commits; disable rebase merge; auto-delete head branches                                |
+| Settings → General       | squash merging → default message *Pull request title*, so one-commit PRs follow the convention                           |
 | Rules: ruleset `main`    | target **pattern `main`** (not "Default branch"); block deletion and force-push; PR with merge commit only               |
 | Rules: `main` checks     | require `Lint, typecheck, test, build`, `Docs build`, `conventional-commit`                                              |
 | Rules: ruleset `dev`     | block deletion only: the maintainer may push and force-push                                                              |

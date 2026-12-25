@@ -45,7 +45,7 @@ The CI calls the same targets as you. Run them before opening a PR.
 | `make typecheck` | static type checks             |
 | `make test`      | unit tests                     |
 | `make build`     | production build               |
-| `make check`     | all four, in that order        |
+| `make check`     | all of them, in that order     |
 | `make docs`      | build both documentation sites |
 
 <!-- TEMPLATE: replace the Makefile placeholders with the project's real commands, then delete this line. -->
