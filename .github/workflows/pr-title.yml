@@ -2,7 +2,7 @@
 name: PR title
 
 on:
-  pull_request_target: # no code is checked out: safe for PRs from forks
+  pull_request: # GitHub blocks pull_request_target on public repositories; reading the title needs no more
     types: [opened, edited, synchronize, reopened]
 
 permissions:

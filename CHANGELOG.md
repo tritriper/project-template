@@ -9,6 +9,7 @@ One change per line, written for users. Sections: Added, Changed, Deprecated, Re
 ### Fixed
 
 - Release workflow no longer fails when the release was already published from the GitHub UI.
+- PR title check runs again: GitHub has blocked its trigger on public repositories since December 2026.
 - PR titles accept the `revert` type.
 
 ### Security
