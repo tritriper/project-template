@@ -9,6 +9,7 @@ One change per line, written for users. Sections: Added, Changed, Deprecated, Re
 ### Fixed
 
 - Release workflow no longer fails when the release was already published from the GitHub UI.
+- CI fails until the Makefile is filled in and no template text is left, instead of passing with no real check.
 
 ## [1.0.0] - 2026-11-07
 

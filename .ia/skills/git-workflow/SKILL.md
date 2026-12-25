@@ -16,8 +16,8 @@ description: Branching model, Conventional Commits, pull requests and the releas
 | `release/vX.Y.Z`    | `dev`  | `main`      | PR, **merge commit**        |
 | `main` (back-merge) | —      | `dev`       | PR, **merge commit**        |
 
-- Agents never push to `main` or `dev`. `main` is protected (PR, checks, no force-push);
-  `dev` allows direct and force pushes by the maintainer only.
+- Nobody pushes to `main`. On `dev`, only the maintainer may bypass the PR and checks, never by
+  force-push: rewriting `dev` would drop a back-merge.
 - `<slug>` is short kebab-case English: `feat/csv-export`, `fix/login-timeout`.
 - Keep branches short-lived; rebase on `dev` (or merge `dev` in) before asking for review.
 - An urgent production fix is a `fix/…` on `dev`, then a patch release.
