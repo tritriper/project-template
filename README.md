@@ -45,17 +45,18 @@ Git workflow, CI/CD and a two-zone documentation site. It sets no language or fr
 | On a phone               | open github.com in the browser with "Desktop site" on: the app has no repository settings                                |
 | Settings → Security      | enable private vulnerability reporting, Dependabot alerts, secret scanning                                               |
 | Projects                 | create the board, see `docs/dev/contribute/board.md`                                                                     |
-| Windows clones           | `git config --global core.symlinks true` so `.claude/skills` resolves                                                    |
+| Windows clones           | `git config --global core.symlinks true` so `.claude/` links resolve                                                    |
 
 ### Layout
 
 ```text
 AGENTS.md              rules for every agent (single source)
 CLAUDE.md              @AGENTS.md import only
-.claude/skills  ->     ../.ia/skills (symlink)
+.claude/               symlinks: skills -> ../.ia/skills, agents -> ../.ia/agents
 .ia/
   context/project.md   what the project is
   skills/              coding-conventions, git-workflow
+  agents/              researcher, reviewer
   sources/             external references
 docs/
   user/                user docs, published from main at /
