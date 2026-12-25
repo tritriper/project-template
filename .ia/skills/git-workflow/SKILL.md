@@ -37,6 +37,7 @@ Format: `type(scope?): summary`, English, imperative, lower case, no final perio
 | `build`    | build system, dependencies            | none        |
 | `ci`       | CI configuration                      | none        |
 | `chore`    | anything else (tooling, housekeeping) | none        |
+| `revert`   | undo a merged change                  | as undone   |
 
 A breaking change adds `!` (`feat!: drop v1 API`) and a `BREAKING CHANGE:` footer: **major** bump.
 

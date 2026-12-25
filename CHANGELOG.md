@@ -9,6 +9,11 @@ One change per line, written for users. Sections: Added, Changed, Deprecated, Re
 ### Fixed
 
 - Release workflow no longer fails when the release was already published from the GitHub UI.
+- PR titles accept the `revert` type.
+
+### Security
+
+- Third-party CI actions are pinned by commit, and updates wait a week before being proposed.
 
 ## [1.0.0] - 2026-11-07
 
