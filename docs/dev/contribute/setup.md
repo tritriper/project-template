@@ -10,7 +10,7 @@ sidebar:
 <!-- TEMPLATE: runtime and tools with versions, e.g. Node 22, Docker. -->
 
 - Git, with symlinks enabled on Windows: `git config --global core.symlinks true`
-  (and Developer Mode on), so `.claude/skills` resolves.
+  (and Developer Mode on), so the `.claude/` links resolve.
 - Node.js ≥ 22.12, only to preview the documentation.
 
 ## Get the code

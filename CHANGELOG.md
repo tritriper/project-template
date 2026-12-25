@@ -6,6 +6,11 @@ One change per line, written for users. Sections: Added, Changed, Deprecated, Re
 
 ## [Unreleased]
 
+### Added
+
+- Specialised agents in `.ia/agents/`, with a `researcher` and a `reviewer`.
+- Agent rules: say the plan first, finish what was asked. Shorter `coding-conventions` skill.
+
 ### Fixed
 
 - CI fails until the Makefile is filled in and no template text is left, instead of passing with no real check.

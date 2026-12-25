@@ -22,20 +22,13 @@ A change is done when the PR contains, together:
 
 ## Comments: why, not what
 
-A reader must get a comment in **3 to 5 seconds**.
-
-- Explain **why**: intent, constraint, trap, non-obvious choice. Never repeat **what** the code says.
-- **At most 2 lines, about 25 words.** Longer explanations go to `docs/dev` or an ADR; the comment
-  links to it (`// See docs/adr/0007-cache-strategy.md`).
-- Each public function, type or module gets a **one-line** doc comment saying what it is for.
-- Good: `// Retry once: the provider drops the first call after a cold start.`
-- Bad: `// Increment i by one.` · a 15-line essay · a comment that contradicts the code.
-- A comment that became false is fixed or deleted in the same change.
+- Explain the intent, constraint or trap, never what the code already says.
+- At most 2 lines, readable in 5 seconds. Longer goes to `docs/dev` or an ADR, and the comment links to it.
+- Each public function, type or module gets a one-line doc comment.
 
 ## Tests
 
-- Unit tests sit next to the code or in the project's test folder, named after the behaviour tested.
-- One behaviour per test; no test depends on another's order or on the network.
+- Named after the behaviour tested. No test depends on another's order or on the network.
 - Never skip, disable or loosen a test to get CI green. Fix the cause or ask.
 
 ## Docs and CHANGELOG
@@ -60,8 +53,3 @@ A reader must get a comment in **3 to 5 seconds**.
 - Prefer the standard library or an existing dependency over a new one.
 - Versions are pinned through the lock file, which is always committed.
 - A new dependency family (framework, database, runtime) is an ADR, not just a PR line.
-
-## Review checklist
-
-Reviewers (human or agent) check the definition of done above, then that the diff has no secret,
-no dead code, no orphan `TODO` and no unjustified dependency.

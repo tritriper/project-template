@@ -13,8 +13,8 @@ and for humans. `CLAUDE.md` only imports this file: **never copy rules into it**
 | [`coding-conventions`](.ia/skills/coding-conventions/SKILL.md) | writing or reviewing any code, test, doc       |
 | [`git-workflow`](.ia/skills/git-workflow/SKILL.md)             | branching, committing, opening a PR, releasing |
 
-Claude Code loads these skills automatically through the symlink `.claude/skills → ../.ia/skills`.
-Other agents: open the `SKILL.md` yourself before the task it covers.
+Claude Code finds the skills, and the agents of [`.ia/agents/`](.ia/agents/) (`researcher`, `reviewer`),
+through symlinks in `.claude/`. Other tools: open the file yourself before the task it covers.
 
 3. Architecture and decisions: [`docs/dev/architecture/`](docs/dev/architecture/) and [`docs/adr/`](docs/adr/).
    The docs are the source of truth; if code and docs disagree, say so instead of guessing.
@@ -23,17 +23,16 @@ Other agents: open the `SKILL.md` yourself before the task it covers.
 
 - **Language.** Code, comments, commits, PRs and technical docs (`docs/dev`, `docs/adr`) in English.
   User interface and user docs (`docs/user`) in the project language (see `.ia/context/project.md`).
+- **Say the plan first**, in a sentence or two, then a short update when it changes.
 - **Never push to `main` or `dev`.** Work on `feat/…` or `fix/…` from `dev`, open a PR to `dev`.
-- **One change ships with its tests, its docs and its `CHANGELOG.md` line**, in the same PR.
-- **Structural decision → ADR.** A new dependency family, a data model choice, an architecture shift:
-  write `docs/adr/NNNN-title.md` from [`0000-template.md`](docs/adr/0000-template.md). Never rewrite an
-  accepted ADR; supersede it with a new one.
-- **Rules stay true.** A rule here or in a skill that describes code or a process that no longer exists
-  is deleted or fixed in the same PR that made it false. Rules are short and checked in review.
-- **Propose rule updates.** When a new convention or process emerges, propose the edit to this file or
-  to the relevant skill in the same turn, rather than letting it drift.
-- **Ask, don't guess**, on anything irreversible or outward-facing: releases, tags, deployments,
-  deleting data, force-pushing, changing CI secrets. Tagging a release is the maintainer's call.
+- **One change ships with its tests and docs**, plus a `CHANGELOG.md` line when a user can notice it.
+- **Structural decision → ADR**, from [`0000-template.md`](docs/adr/0000-template.md): dependency family, data
+  model, architecture. Never rewrite an accepted ADR; supersede it.
+- **Rules stay true and short.** Fix or delete a rule in the PR that makes it false, and propose new ones
+  as they emerge. Write only what an agent would not do by itself.
+- **Finish what was asked**, and report minor side effects instead of stopping for them.
+- **Ask first** for anything irreversible or outward-facing: releases, tags, deployments, deleting data,
+  force-pushing, CI secrets. Tagging a release is the maintainer's call.
 
 ## Commands
 
@@ -58,6 +57,7 @@ The CI calls the same targets as you. Run them before opening a PR.
 | `CLAUDE.md`          | `@AGENTS.md` import only                                    |
 | `.ia/context/`       | project context for agents                                  |
 | `.ia/skills/`        | task procedures (`<name>/SKILL.md`)                         |
+| `.ia/agents/`        | specialised agents (`<name>.md`)                            |
 | `.ia/sources/`       | external references: specs, API docs, notes worth keeping   |
 | `docs/user/`         | user docs → published from `main` at `/`                    |
 | `docs/dev/`          | developer docs → published from `dev` at `/dev/`            |
